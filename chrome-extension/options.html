@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><title>PrepBuddy Focus settings</title><link rel="stylesheet" href="ui.css"></head>
+<body class="wide"><div class="top"><span class="brand">👑 PREPBUDDY <b>STUDY</b></span></div>
+<h1>Allowed sites</h1><p class="mu" style="text-align:left">While focus mode is on, every website except these stays blocked. Add or remove anything you like.</p>
+<div class="card"><div id="sl" class="chs"></div><div class="add"><input type="text" id="sin" placeholder="Add a site, for example pw.live"><button id="sadd">Add</button></div><p id="msg" class="mu" style="text-align:left"></p>
+<h3 style="margin-top:14px">Quick add</h3><div id="spre" class="chs"></div></div>
+<div class="card"><h3>PrepBuddy link</h3><p class="mu" style="text-align:left">Blocked sites send you back here. It is filled in automatically when you start focus from your PrepBuddy page.</p><div class="add"><input type="text" id="app" placeholder="https://claude.ai/artifact/..."><button id="asv">Save</button></div></div>
+<div class="card"><h3>Trusted PrepBuddy pages</h3><p class="mu" style="text-align:left">Only these pages can turn focus mode on and off from the web app.</p><div id="tl" class="chs"></div></div>
+<div class="card"><h3>Mode</h3><label><input type="checkbox" id="strict"> Strict: block every site except the allowed ones (recommended)</label>
+<details style="margin-top:10px"><summary>Block-list mode (when strict is off)</summary><p class="mu" style="text-align:left">One site per line.</p><textarea id="b"></textarea><button class="go" id="sb" style="width:auto;padding:10px 18px">Save list</button></details></div>
+<script src="defaults.js"></script><script src="options.js"></script></body></html>

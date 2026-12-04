@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "PrepBuddy Focus",
+  "version": "2.1.0",
+  "description": "When focus mode is on in PrepBuddy, every website except your allowed sites is blocked.",
+  "permissions": ["storage", "declarativeNetRequest", "declarativeNetRequestFeedback", "alarms", "tabs"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [{ "matches": ["<all_urls>"], "js": ["bridge.js"], "all_frames": true, "match_about_blank": true, "run_at": "document_idle" }],
+  "action": { "default_popup": "popup.html", "default_title": "PrepBuddy Focus" },
+  "options_page": "options.html",
+  "web_accessible_resources": [{ "resources": ["blocked.html", "blocked.js", "ui.css", "defaults.js"], "matches": ["<all_urls>"] }],
+  "icons": { "16": "icon16.png", "48": "icon48.png", "128": "icon128.png" }
+}
