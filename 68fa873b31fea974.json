@@ -1,0 +1,14 @@
+{
+  "command": "preview",
+  "root": "C:/Users/Kesha/.gemini/antigravity/scratch/padhofree",
+  "configFile": "C:/Users/Kesha/.gemini/antigravity/scratch/padhofree/vite.config.ts",
+  "mode": "production",
+  "pid": 27088,
+  "startTime": "win32:639318943049761028",
+  "urls": {
+    "local": [
+      "http://127.0.0.1:4173/"
+    ],
+    "network": []
+  }
+}
