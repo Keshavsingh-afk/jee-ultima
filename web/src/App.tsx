@@ -1,14 +1,20 @@
-import React, { useEffect, useState } from 'react';
-import { BackupModal } from './components/BackupModal';
-import { GlobalSearchModal } from './components/GlobalSearchModal';
+import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { AppProvider, useApp } from './context/AppContext';
-import { CommunitySpace } from './spaces/CommunitySpace';
-import { HomeSpace } from './spaces/HomeSpace';
-import { LearnSpace } from './spaces/LearnSpace';
-import { PlanFocusSpace } from './spaces/PlanFocusSpace';
-import { PlayCompeteSpace } from './spaces/PlayCompeteSpace';
-import { ResourcesSpace } from './spaces/ResourcesSpace';
+
+const lazyNamed = <T extends Record<string, React.ComponentType<any>>>(
+  load: () => Promise<T>,
+  name: keyof T,
+) => lazy(() => load().then((m) => ({ default: m[name] })));
+
+const HomeSpace = lazyNamed(() => import('./spaces/HomeSpace'), 'HomeSpace');
+const LearnSpace = lazyNamed(() => import('./spaces/LearnSpace'), 'LearnSpace');
+const PlanFocusSpace = lazyNamed(() => import('./spaces/PlanFocusSpace'), 'PlanFocusSpace');
+const PlayCompeteSpace = lazyNamed(() => import('./spaces/PlayCompeteSpace'), 'PlayCompeteSpace');
+const ResourcesSpace = lazyNamed(() => import('./spaces/ResourcesSpace'), 'ResourcesSpace');
+const CommunitySpace = lazyNamed(() => import('./spaces/CommunitySpace'), 'CommunitySpace');
+const GlobalSearchModal = lazyNamed(() => import('./components/GlobalSearchModal'), 'GlobalSearchModal');
+const BackupModal = lazyNamed(() => import('./components/BackupModal'), 'BackupModal');
 
 const AppShell: React.FC = () => {
   const { space, navigate } = useApp();
@@ -38,12 +44,14 @@ const AppShell: React.FC = () => {
       />
 
       <main className="flex-1 max-w-7xl w-full mx-auto px-4">
+        <Suspense fallback={<div className="py-24 text-center text-sm text-slate-500">Loading…</div>}>
         {space === 'home' && <HomeSpace />}
         {space === 'learn' && <LearnSpace />}
         {space === 'plan-focus' && <PlanFocusSpace />}
         {space === 'play-compete' && <PlayCompeteSpace />}
         {space === 'resources' && <ResourcesSpace />}
         {space === 'community' && <CommunitySpace />}
+        </Suspense>
       </main>
 
       <footer className="border-t border-slate-800/80 py-8 px-4 no-print bg-[#050a18]">
@@ -74,8 +82,10 @@ const AppShell: React.FC = () => {
         </div>
       </footer>
 
-      <GlobalSearchModal open={searchOpen} onClose={() => setSearchOpen(false)} />
-      <BackupModal open={backupOpen} onClose={() => setBackupOpen(false)} />
+      <Suspense fallback={null}>
+        {searchOpen && <GlobalSearchModal open={searchOpen} onClose={() => setSearchOpen(false)} />}
+        {backupOpen && <BackupModal open={backupOpen} onClose={() => setBackupOpen(false)} />}
+      </Suspense>
     </div>
   );
 };
